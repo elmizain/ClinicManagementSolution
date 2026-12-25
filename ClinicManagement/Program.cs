@@ -1,5 +1,6 @@
 
 using ClinicManagement.Contexts;
+using ClinicManagement.Exceptions;
 using ClinicManagement.Profiles;
 using ClinicManagement.Repositories.Classes;
 using ClinicManagement.Repositories.Interfaces;
@@ -35,12 +36,15 @@ namespace ClinicManagement
             builder.Services.AddScoped<IClinicService, ClinicService>();
             builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
             builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<PatientService, PatientService>();
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
             #endregion
 
             #region MiddleWares
             var app = builder.Build();
             await app.MigrateAndSeedAsync();
             // Configure the HTTP request pipeline.
+            app.UseExceptionHandler();
             if (app.Environment.IsDevelopment())
             {
                 //app.MapOpenApi();

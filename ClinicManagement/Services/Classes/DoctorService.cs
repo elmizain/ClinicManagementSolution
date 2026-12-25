@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ClinicManagement.DTOs.Doctors;
 using ClinicManagement.Entities;
+using ClinicManagement.Exceptions;
 using ClinicManagement.Repositories.Interfaces;
 using ClinicManagement.Services.Interfaces;
 
